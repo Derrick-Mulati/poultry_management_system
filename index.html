@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f3" />
+    <meta name="description" content="A modern poultry farm operations and decision-support dashboard." />
+    <title>Fieldnest — Poultry farm management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" aria-label="Fieldnest home" data-page="dashboard">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="13" fill="#255B43"/><path d="M12 25.5c0-5.3 4.1-9.5 9.2-9.5 2.3 0 4.4.9 5.9 2.5l4.3.2-2.2 3.2c.2.7.3 1.4.3 2.2 0 4.7-3.8 8.4-8.5 8.4-4.9 0-9-3-9-7Z" fill="#F4F5EB"/><path d="m18.7 16 1.5-3 2.4 2.6M31.4 20.1l3 1.7-3.2 1.2M20.2 32.2l-.4 3.2m5.4-3.9.4 3.3" stroke="#E4A84D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25.2" cy="21.4" r="1" fill="#255B43"/></svg>
+          </span>
+          <span class="brand-copy"><strong>fieldnest</strong><small>FARM OPERATIONS</small></span>
+        </a>
+
+        <button class="farm-switcher" type="button" aria-label="Current farm">
+          <span class="farm-avatar">G</span>
+          <span class="farm-name"><strong>Greenacres Farm</strong><small>Central region</small></span>
+          <svg class="switch-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+        </button>
+
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-page="dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="4" rx="1.5"/><rect x="13.5" y="10.5" width="7" height="10" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span>Overview</button>
+          <button class="nav-item" data-page="flocks"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M16 20v-1.6a3.4 3.4 0 0 0-3.4-3.4H6.4A3.4 3.4 0 0 0 3 18.4V20"/><circle cx="9.5" cy="7.5" r="3.5"/><path d="M17 11a3.5 3.5 0 0 0 0-7m4 16v-1.6a3.4 3.4 0 0 0-2.5-3.3"/></svg></span>Flocks <span class="nav-count">8</span></button>
+          <button class="nav-item" data-page="feed"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 21V10m0 4c-4.2 0-7-2.7-7-6.5 4.5-.2 7 2.3 7 6.5Zm0-3c0-4.4 2.8-7 7-7 0 4.3-2.7 7-7 7Z"/><path d="M5 19h14"/></svg></span>Feed & supplies</button>
+          <button class="nav-item" data-page="health"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M20.8 8.6c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11a4.5 4.5 0 0 1 8.8-1.2 4.5 4.5 0 0 1 8.8 1.2Z"/><path d="M8 12h2.5l1.2-2.2 2 4.4 1.3-2.2H17"/></svg></span>Health & welfare <span class="nav-dot" id="healthNavDot"></span></button>
+          <button class="nav-item" data-page="eggs"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M19 14.5c0 4.1-3.1 6.5-7 6.5s-7-2.4-7-6.5S8.1 3 12 3s7 7.4 7 11.5Z"/><path d="M9 15.5c.4 1.3 1.4 2 2.8 2"/></svg></span>Egg production</button>
+          <button class="nav-item" data-page="analytics"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5h16M6.5 16V10m5 6V5m5 11v-4"/></svg></span>Analytics</button>
+        </nav>
+
+        <div class="nav-label tools-label">MANAGE</div>
+        <nav class="main-nav" aria-label="Management">
+          <button class="nav-item" data-page="team"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 20v-1.5A3.5 3.5 0 0 1 7 15h4a3.5 3.5 0 0 1 3.5 3.5V20m.5-14.5a3 3 0 0 1 0 5.8m2 3.7a3.5 3.5 0 0 1 3.5 3.5V20"/></svg></span>Team & tasks</button>
+          <button class="nav-item" data-page="settings"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1a1.8 1.8 0 1 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.3a1.8 1.8 0 1 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.2.1a1.8 1.8 0 1 1-2.5-2.5l.2-.2a1.8 1.8 0 0 0-.9-3H3.7a1.8 1.8 0 1 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.2a1.8 1.8 0 1 1 2.5-2.5l.2.2a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 1 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.2a1.8 1.8 0 1 1 2.5 2.5l-.1.2a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 1 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/></svg></span>Settings</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="season-card"><span class="season-icon">✳</span><div><strong>Spring cycle</strong><small>Day 42 of 90</small></div><span class="season-progress"><i></i></span></div>
+          <button class="profile-button" type="button"><span class="profile-avatar">JM</span><span class="profile-name"><strong>Jordan Miller</strong><small>Farm manager</small></span><span class="profile-more">···</span></button>
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+          <div class="breadcrumbs"><span>Greenacres Farm</span><span class="crumb-slash">/</span><strong id="breadcrumbCurrent">Overview</strong></div>
+          <div class="topbar-actions">
+            <label class="search-box"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="globalSearch" type="search" aria-label="Search all farm records" placeholder="Search all farm records..." autocomplete="off" /><kbd>⌘ K</kbd></label>
+            <button class="icon-button notification-button" id="openNotifications" type="button" aria-label="Notifications" aria-haspopup="dialog" aria-controls="notificationCenter" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg><span class="notification-count" id="notificationCount" aria-live="polite">3</span></button>
+            <button class="button button-dark top-add" id="addRecordTop" type="button" aria-label="Add a farm record"><span>+</span> Add record</button>
+          </div>
+        </header>
+        <main class="content" id="mainView" tabindex="-1"></main>
+      </div>
+    </div>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+    <div class="notification-backdrop" id="notificationBackdrop" hidden>
+      <section class="notification-center" id="notificationCenter" role="dialog" aria-modal="true" aria-labelledby="notificationTitle">
+        <div class="notification-header">
+          <div><span class="eyebrow">FARM UPDATES</span><h2 id="notificationTitle">Notifications <span class="notification-header-count" id="notificationHeaderCount">3 new</span></h2></div>
+          <button class="icon-button close-notifications" type="button" aria-label="Close notifications">×</button>
+        </div>
+        <div class="notification-toolbar">
+          <div class="notification-filters" role="group" aria-label="Filter notifications">
+            <button type="button" class="notification-filter active" data-notification-filter="all">All</button>
+            <button type="button" class="notification-filter" data-notification-filter="unread">Unread</button>
+          </div>
+          <button class="mark-all-read" id="markAllRead" type="button">Mark all as read</button>
+        </div>
+        <p class="notification-explainer">Important reminders and updates from your farm. Select an item to open the related page.</p>
+        <div class="notification-list" id="notificationList"></div>
+        <div class="notification-footer"><span>DEMO ALERTS</span> Based on sample farm records · Not live sensor alerts</div>
+      </section>
+    </div>
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <section class="record-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-header"><div><span class="eyebrow">FARM RECORD</span><h2 id="modalTitle">Add a flock</h2><p class="modal-help" id="recordHelp">Add the flock details to start tracking its birds and performance.</p></div><button class="icon-button close-modal" type="button" aria-label="Close dialog">×</button></div>
+        <form id="recordForm">
+          <label class="form-field"><span>Record type</span><select id="recordType"><option value="flock">New flock</option><option value="feed">Feed delivery</option><option value="health">Health check</option><option value="eggs">Egg collection</option></select></label>
+          <div id="flockFields">
+            <label class="form-field"><span>Flock name</span><input name="name" placeholder="e.g. Layer house 04" required /></label>
+            <div class="form-row"><label class="form-field"><span>Bird count</span><input name="birds" type="number" min="1" placeholder="2,500" required /></label><label class="form-field"><span>House</span><select name="house"><option>House 01</option><option>House 02</option><option>House 03</option><option>House 04</option><option>House 05</option><option>House 06</option></select></label></div>
+            <label class="form-field"><span>Breed</span><select name="breed"><option>ISA Brown</option><option>Lohmann Brown</option><option>Hy-Line Brown</option><option>Ross 308</option><option>Cobb 500</option><option>Other</option></select></label>
+          </div>
+          <div id="generalFields" hidden><label class="form-field"><span id="descriptionLabel">Description</span><input name="description" placeholder="Add a short note..." /></label><div class="form-row"><label class="form-field"><span>Quantity</span><input name="quantity" type="number" min="0" placeholder="0" /></label><label class="form-field"><span>Unit</span><select name="unit"><option>kg</option><option>crates</option><option>doses</option><option>birds</option></select></label></div></div>
+          <div class="modal-footer"><button class="button button-light close-modal" type="button">Cancel</button><button class="button button-green" type="submit">Save record <span>→</span></button></div>
+        </form>
+      </section>
+    </div>
+
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden>
+      <aside class="ai-drawer" role="dialog" aria-modal="true" aria-labelledby="aiDrawerTitle">
+        <div class="drawer-header"><div class="ai-avatar"><svg viewBox="0 0 24 24"><path d="m12 3 1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg></div><div><span class="eyebrow">FIELDNEST INTELLIGENCE</span><h2 id="aiDrawerTitle">Farm copilot</h2></div><button class="icon-button close-drawer" type="button" aria-label="Close assistant">×</button></div>
+        <div class="drawer-content"><div class="copilot-greeting"><span class="copilot-date">YOUR DAILY BRIEF · TODAY</span><h3>Good morning, Jordan <span>☀</span></h3><p>Here’s what stands out across your farm today.</p></div><div class="copilot-insight"><div class="insight-top"><span class="insight-spark">✳</span><span>PRIORITY INSIGHT</span><span class="confidence">HIGH CONFIDENCE</span></div><h4>Feed inventory needs attention</h4><p>At the current usage rate of 1.2 tonnes per day, your available stock covers about 4 days. Your usual supplier lead time is 5 days.</p><div class="insight-reason">Based on 7-day average consumption · 6 active houses</div><button class="text-action" data-page="feed">Review feed inventory <span>→</span></button></div><div class="copilot-insight soft"><div class="insight-top"><span class="insight-spark">↗</span><span>PRODUCTION TREND</span></div><h4>Egg output is trending up</h4><p>Collection is 3.8% above last week. House 02 contributed most to the increase.</p><div class="insight-reason">Compared to previous 7 days</div></div><div class="copilot-note"><span>ⓘ</span><p>Decision support based on the sample records in this demo. Verify recommendations with your farm team.</p></div></div>
+        <form class="copilot-form" id="copilotForm"><input id="copilotInput" placeholder="Ask about your farm..." aria-label="Ask the farm copilot" /><button type="submit" aria-label="Send message">↑</button></form>
+      </aside>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
